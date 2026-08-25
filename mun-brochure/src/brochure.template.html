@@ -1,0 +1,1220 @@
+<title>UIBS MUN 2026 Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Archivo+Narrow:wght@400;500;600;700&display=swap">
+
+<style>
+/* ============================================================
+   UIBS MUN 2026 — Conference Handbook
+   Palette drawn from the conference crest: oxblood shield,
+   struck-gold laurel, parchment stock.
+   ============================================================ */
+:root{
+  --oxblood-900:#25060C;
+  --oxblood-800:#3C000C;
+  --oxblood-700:#55000F;
+  --oxblood-600:#6E0B1A;
+  --oxblood-500:#8A1524;
+
+  --gold-800:#8C5C15;
+  --gold-700:#A6701C;
+  --gold-600:#C08424;
+  --gold-500:#CC9030;
+  --gold-400:#DDA940;
+  --gold-300:#E9C169;
+  --gold-200:#F2D9A2;
+
+  --parchment:#FCF8EE;
+  --parchment-2:#F5EBD6;
+  --parchment-3:#EADDC1;
+
+  --ink:#2A1610;          /* warm brown-black, biased toward the shield */
+  --ink-soft:#5A4438;
+  --ink-faint:#8B7361;
+
+  --night:#0C0507;
+
+  --rule:rgba(140,92,21,.42);
+  --rule-soft:rgba(140,92,21,.22);
+
+  --page-w:210mm;
+  --page-h:297mm;
+}
+
+*{box-sizing:border-box;}
+
+html{background:var(--night);}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #2A0810 0%, rgba(42,8,16,0) 62%),
+    var(--night);
+  color:var(--ink);
+  font-family:"EB Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- deck ---------- */
+.deck{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14mm;
+  padding:14mm 6mm;
+}
+
+.page{
+  position:relative;
+  width:var(--page-w);
+  min-height:var(--page-h);
+  height:var(--page-h);
+  overflow:hidden;
+  background:var(--parchment);
+  box-shadow:0 2px 4px rgba(0,0,0,.5),0 18px 60px rgba(0,0,0,.55);
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+}
+
+/* laid-paper tooth */
+.page.paper::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(140,92,21,.035) 0 1px,rgba(140,92,21,0) 1px 3px),
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 55%),
+    linear-gradient(175deg,var(--parchment) 0%,var(--parchment-2) 100%);
+  pointer-events:none;
+}
+.page.paper > .sheet{position:relative;z-index:1;}
+
+/* ---------- engraved frame ---------- */
+.frame{
+  position:absolute;
+  inset:9mm;
+  border:1.6px solid var(--gold-700);
+  z-index:2;
+  pointer-events:none;
+}
+.frame::after{
+  content:"";
+  position:absolute;
+  inset:2.4mm;
+  border:.6px solid var(--rule);
+}
+
+/* ---------- interior body ---------- */
+.sheet{
+  padding:16mm 20mm 16mm;
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
+}
+
+.runhead{
+  display:flex;
+  align-items:center;
+  gap:5mm;
+  padding-bottom:3mm;
+  border-bottom:.8px solid var(--rule);
+  margin-bottom:8mm;
+  flex:0 0 auto;
+}
+.runhead img{width:9mm;height:auto;opacity:.92;}
+.runhead .rh-l{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-weight:600;
+  font-size:8.4pt;
+  letter-spacing:.20em;
+  text-transform:uppercase;
+  color:var(--oxblood-700);
+}
+.runhead .rh-r{
+  margin-left:auto;
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.4pt;
+  letter-spacing:.20em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+.folio{
+  margin-top:auto;
+  padding-top:6mm;
+  display:flex;
+  align-items:center;
+  gap:4mm;
+  flex:0 0 auto;
+}
+.folio .fl{flex:1 1 auto;height:.8px;background:var(--rule-soft);}
+.folio .fn{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8pt;
+  letter-spacing:.22em;
+  color:var(--gold-800);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- type system ---------- */
+.eyebrow{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-weight:600;
+  font-size:8.6pt;
+  letter-spacing:.30em;
+  text-transform:uppercase;
+  color:var(--gold-800);
+}
+h1.title{
+  font-family:"Cinzel",Optima,"Palatino Linotype",Georgia,serif;
+  font-weight:600;
+  font-size:25pt;
+  line-height:1.14;
+  letter-spacing:.045em;
+  color:var(--oxblood-800);
+  margin:2.5mm 0 0;
+  text-wrap:balance;
+}
+h2.sub{
+  font-family:"Cinzel",Optima,Georgia,serif;
+  font-weight:600;
+  font-size:12pt;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--oxblood-700);
+  margin:0 0 3mm;
+}
+p{
+  font-size:11.4pt;
+  line-height:1.62;
+  margin:0 0 3.6mm;
+  color:var(--ink);
+  hyphens:auto;
+}
+.lede{
+  font-size:12.4pt;
+  line-height:1.56;
+  color:var(--oxblood-700);
+  font-style:italic;
+}
+
+/* rule ornament: hairline — lozenge — hairline */
+.orn{
+  display:flex;
+  align-items:center;
+  gap:3mm;
+  margin:5mm 0;
+}
+.orn i{
+  flex:1 1 auto;height:1.2px;
+  background:linear-gradient(90deg,rgba(192,132,36,.05),var(--gold-600) 22%,var(--gold-600) 78%,rgba(192,132,36,.05));
+}
+.orn b{
+  width:3.4mm;height:3.4mm;
+  transform:rotate(45deg);
+  background:linear-gradient(135deg,var(--gold-300),var(--gold-700));
+  flex:0 0 auto;
+}
+.orn.tight{margin:2.5mm 0;}
+
+/* ============================================================
+   COVER
+   ============================================================ */
+.cover{
+  background:
+    radial-gradient(26% 17% at 50% 33%, rgba(233,193,105,.16) 0%, rgba(233,193,105,0) 70%),
+    radial-gradient(88% 58% at 50% 33%, #10060A 0%, rgba(16,6,10,0) 72%),
+    radial-gradient(120% 78% at 50% 8%,  #4A0812 0%, rgba(74,8,18,0) 66%),
+    radial-gradient(130% 80% at 50% 106%, #4A0812 0%, rgba(74,8,18,0) 58%),
+    var(--night);
+  color:var(--parchment);
+  align-items:center;
+  text-align:center;
+  padding:20mm 18mm 16mm;
+  justify-content:space-between;
+}
+.cover .frame{border-color:var(--gold-600);}
+.cover .frame::after{border-color:rgba(233,193,105,.30);}
+
+/* guilloche corner ticks */
+/* inner corner marks, set inside the double rule */
+.tick{position:absolute;z-index:3;width:11mm;height:11mm;pointer-events:none;}
+.tick::before,.tick::after{content:"";position:absolute;background:rgba(233,193,105,.55);}
+.tick::before{width:100%;height:.8px;}
+.tick::after{height:100%;width:.8px;}
+.tick.tl{top:15mm;left:15mm;}
+.tick.tr{top:15mm;right:15mm;}
+.tick.tr::after{right:0;}
+.tick.bl{bottom:15mm;left:15mm;}
+.tick.bl::before{bottom:0;}
+.tick.br{bottom:15mm;right:15mm;}
+.tick.br::before{bottom:0;}
+.tick.br::after{right:0;}
+
+.cover-eyebrow{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-weight:500;
+  font-size:9.4pt;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--gold-300);
+}
+.cover-crest{width:84mm;height:auto;filter:drop-shadow(0 6mm 14mm rgba(0,0,0,.65));}
+
+.masthead{
+  font-family:"Cinzel",Optima,Georgia,serif;
+  font-weight:700;
+  font-size:26.5pt;
+  line-height:1.2;
+  letter-spacing:.15em;
+  margin:0;
+  padding-left:.15em;      /* offset trailing letter-space so caps optically centre */
+  text-align:center;
+}
+/* Struck-gold, not gradient-clipped: background-clip:text rasterises as a filled
+   box in Chromium's print pipeline, which is what this document is built for. */
+.masthead span{
+  display:block;
+  color:#E7BC61;
+  text-shadow:0 .5mm 0 rgba(96,60,8,.55);
+}
+.masthead span + span{color:#DFAE4B;}
+.year{
+  font-family:"Cinzel",Optima,Georgia,serif;
+  font-weight:400;
+  font-size:44pt;
+  letter-spacing:.30em;
+  line-height:1;
+  margin:4mm 0 0 .30em;
+  color:var(--parchment);
+  font-variant-numeric:tabular-nums;
+}
+.cover-orn{display:flex;align-items:center;gap:4mm;width:104mm;}
+.cover-orn i{
+  flex:1 1 auto;height:1.2px;
+  background:linear-gradient(90deg,rgba(204,144,48,0),var(--gold-500) 26%,var(--gold-400) 50%,var(--gold-500) 74%,rgba(204,144,48,0));
+}
+.cover-orn b{width:3.6mm;height:3.6mm;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold-200),var(--gold-700));}
+
+.cover-kicker{
+  font-family:"Cinzel",Optima,Georgia,serif;
+  font-size:13pt;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--gold-200);
+  margin:0;
+}
+.cover-strap{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:9.6pt;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(242,217,162,.62);
+  margin:3mm 0 0;
+}
+.cover-foot{
+  display:flex;flex-direction:column;align-items:center;gap:2mm;
+  margin-top:16mm;
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.6pt;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(242,217,162,.55);
+}
+.cover-stack{display:flex;flex-direction:column;align-items:center;}
+
+/* ============================================================
+   CONTENTS / ABOUT
+   ============================================================ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10mm;}
+.contents{list-style:none;margin:0;padding:0;}
+.contents li{
+  display:flex;align-items:baseline;gap:2.5mm;
+  padding:2.4mm 0;
+  border-bottom:.6px solid var(--rule-soft);
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:10pt;letter-spacing:.06em;
+  color:var(--ink-soft);
+}
+.contents li .cn{
+  font-family:"Cinzel",Georgia,serif;
+  font-size:8.6pt;color:var(--gold-800);
+  width:7mm;font-variant-numeric:tabular-nums;
+}
+.contents li .ct{color:var(--oxblood-700);font-weight:600;text-transform:uppercase;letter-spacing:.13em;}
+.contents li .cd{flex:1 1 auto;border-bottom:.6px dotted var(--rule);transform:translateY(-1mm);}
+.contents li .cp{color:var(--gold-800);font-variant-numeric:tabular-nums;}
+
+.factbox{
+  background:linear-gradient(170deg,rgba(60,0,12,.045),rgba(60,0,12,.09));
+  border:.8px solid var(--rule);
+  border-top:2.4px solid var(--oxblood-700);
+  padding:6mm 6mm 5mm;
+}
+.factbox dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2.6mm 4mm;}
+.factbox dt{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.4pt;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-800);white-space:nowrap;padding-top:.6mm;
+}
+.factbox dd{margin:0;font-size:10.6pt;line-height:1.42;color:var(--ink);}
+.factbox dd em{color:var(--ink-faint);font-size:9.6pt;}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:2mm;}
+.pillar{border-top:2px solid var(--gold-600);padding-top:3.5mm;}
+.pillar h3{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;
+  font-size:10pt;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--oxblood-700);margin:0 0 2mm;
+}
+.pillar p{font-size:10.2pt;line-height:1.5;margin:0;color:var(--ink-soft);}
+
+/* ============================================================
+   LETTERS
+   ============================================================ */
+.letter{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding-bottom:7mm;}
+.letter-head{display:flex;align-items:flex-start;gap:7mm;margin-bottom:4mm;}
+.letter-head h1.title{font-size:22pt;}
+.seal{
+  flex:0 0 auto;
+  width:26mm;height:26mm;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,var(--oxblood-600),var(--oxblood-800) 62%,var(--oxblood-900));
+  border:1.4px solid var(--gold-600);
+  box-shadow:0 0 0 1.6mm var(--parchment),0 0 0 2.2mm var(--rule-soft);
+}
+.seal span{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;
+  font-size:12.5pt;letter-spacing:.06em;color:var(--gold-300);
+}
+.letter-head .lh-t{flex:1 1 auto;}
+.letter-body .salute + p::first-letter{
+  font-family:"Cinzel",Georgia,serif;
+  float:left;
+  font-size:28pt;
+  line-height:.84;
+  padding:1mm 2.2mm 0 0;
+  color:var(--oxblood-700);
+}
+.letter-body p{font-size:10.2pt;line-height:1.5;text-align:justify;margin-bottom:3mm;}
+.salute{font-style:italic;color:var(--oxblood-700);font-size:11.4pt;margin-bottom:2.6mm;text-align:left;}
+.signoff{
+  margin-top:auto;
+  padding-top:5mm;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;
+}
+.sig-name{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;
+  font-size:13pt;letter-spacing:.07em;color:var(--oxblood-800);
+  border-top:1.2px solid var(--gold-600);
+  padding-top:2.4mm;
+}
+.sig-role{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:9pt;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:1mm;
+}
+.sig-mark{width:20mm;height:auto;opacity:.5;}
+
+/* ============================================================
+   COMMITTEE TABLE
+   ============================================================ */
+.slate{width:100%;border-collapse:collapse;font-size:10.2pt;}
+.slate thead th{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.2pt;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--parchment);
+  background:var(--oxblood-800);
+  text-align:left;
+  padding:2.6mm 3mm;
+  font-weight:600;
+}
+.slate tbody td{
+  padding:2.9mm 3mm;
+  border-bottom:.6px solid var(--rule-soft);
+  vertical-align:middle;
+  line-height:1.32;
+}
+.slate tbody tr:nth-child(even){background:rgba(140,92,21,.055);}
+.slate .ab{
+  font-family:"Cinzel",Georgia,serif;font-weight:700;
+  font-size:10.4pt;letter-spacing:.05em;color:var(--oxblood-700);
+  white-space:nowrap;
+}
+.slate .nm{color:var(--ink);}
+.slate .ty{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.6pt;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);white-space:nowrap;
+}
+.slate .pg{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  color:var(--gold-800);font-variant-numeric:tabular-nums;
+  text-align:right;font-size:9.4pt;
+}
+
+/* ============================================================
+   COMMITTEE DOSSIERS
+   ============================================================ */
+.dossiers{
+  display:flex;flex-direction:column;
+  gap:6mm;
+  flex:1 1 auto;
+}
+.dossier{
+  display:grid;
+  grid-template-columns:19mm 1fr;
+  gap:0;
+  border:.8px solid var(--rule);
+  background:rgba(255,255,255,.5);
+  flex:1 1 auto;   /* cards share the page evenly rather than the gaps doing it */
+}
+.shield{
+  background:var(--oxblood-800);
+  display:flex;align-items:center;justify-content:center;
+  padding:4mm 1mm;
+  border-right:1.4px solid var(--gold-600);
+  position:relative;
+}
+.shield::after{
+  content:"";position:absolute;inset:1.2mm;border:.6px solid rgba(233,193,105,.3);
+}
+.shield span{
+  font-family:"Cinzel",Georgia,serif;font-weight:700;
+  font-size:11.5pt;letter-spacing:.1em;
+  color:var(--gold-300);
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  white-space:nowrap;
+}
+.dbody{padding:4.4mm 5mm 4.6mm;display:flex;flex-direction:column;justify-content:center;}
+.dbody h3{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;
+  font-size:11.4pt;line-height:1.24;letter-spacing:.045em;
+  color:var(--oxblood-800);margin:0 0 .8mm;text-wrap:balance;
+}
+.dbody .dtype{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8pt;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-800);margin-bottom:2.8mm;
+}
+.dlabel{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:7.8pt;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-faint);
+  margin-bottom:1.2mm;
+}
+.agenda{
+  font-size:10.6pt;line-height:1.46;color:var(--ink);
+  margin:0 0 3.4mm;
+  padding-left:3mm;
+  border-left:1.6px solid var(--gold-500);
+}
+.agenda.tba{color:var(--ink-faint);font-style:italic;border-left-color:var(--rule-soft);}
+.board{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0 5mm;
+  margin:0;padding:0;list-style:none;
+}
+.board.duo{grid-template-columns:repeat(2,1fr);max-width:74%;}
+.board li{
+  border-top:1px solid var(--rule);
+  padding-top:1.6mm;
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+}
+.board li b{
+  display:block;
+  font-size:9.6pt;font-weight:600;letter-spacing:.01em;
+  color:var(--ink);line-height:1.2;
+}
+.board li i{
+  display:block;margin-top:.4mm;
+  font-style:normal;font-size:7.4pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold-800);
+}
+.venue{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.4pt;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:2.4mm;
+}
+
+/* ============================================================
+   STANDARDS PAGE
+   ============================================================ */
+.standards{display:grid;grid-template-columns:1fr 1fr;gap:7mm 9mm;}
+.std h3{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;
+  font-size:10.4pt;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--oxblood-700);margin:0 0 2.4mm;
+  padding-bottom:1.6mm;border-bottom:1.2px solid var(--gold-600);
+}
+.std p{font-size:10.2pt;line-height:1.5;margin:0 0 2.4mm;color:var(--ink-soft);}
+.std ul{margin:0;padding:0;list-style:none;}
+.std ul li{
+  font-size:10.2pt;line-height:1.46;color:var(--ink-soft);
+  padding-left:4.5mm;position:relative;margin-bottom:1.8mm;
+}
+.std ul li::before{
+  content:"";position:absolute;left:0;top:1.9mm;
+  width:1.8mm;height:1.8mm;transform:rotate(45deg);
+  background:var(--gold-500);
+}
+.std ul li b{color:var(--ink);font-weight:600;}
+
+.awards{
+  grid-column:1 / -1;
+  background:linear-gradient(170deg,rgba(60,0,12,.05),rgba(60,0,12,.10));
+  border:.8px solid var(--rule);
+  padding:5mm 6mm;
+}
+.awards .row{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:3mm;}
+.awards .aw{text-align:center;}
+.awards .aw .an{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;font-size:9.6pt;
+  letter-spacing:.06em;color:var(--oxblood-800);line-height:1.25;
+}
+.awards .aw .ad{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8pt;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:1mm;
+}
+
+/* ============================================================
+   BACK COVER
+   ============================================================ */
+.back{
+  background:
+    radial-gradient(22% 14% at 50% 38%, rgba(233,193,105,.15) 0%, rgba(233,193,105,0) 72%),
+    radial-gradient(70% 44% at 50% 38%, #10060A 0%, rgba(16,6,10,0) 74%),
+    radial-gradient(120% 70% at 50% 40%, #4A0812 0%, rgba(74,8,18,0) 72%),
+    var(--night);
+  color:var(--parchment);
+  align-items:center;justify-content:space-between;text-align:center;
+  padding:26mm 20mm 22mm;gap:0;
+}
+.back .frame{border-color:var(--gold-600);}
+.back .frame::after{border-color:rgba(233,193,105,.28);}
+.back-core{
+  flex:1 1 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.back-colophon{
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8pt;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(242,217,162,.34);
+}
+.back-crest{width:60mm;height:auto;opacity:.96;}
+.back-word{
+  font-family:"Cinzel",Georgia,serif;font-weight:600;
+  font-size:15pt;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-200);margin:8mm 0 0;
+}
+.back-lat{
+  font-family:"EB Garamond",Georgia,serif;font-style:italic;
+  font-size:12.4pt;color:rgba(242,217,162,.72);margin:3mm 0 0;letter-spacing:.04em;
+}
+.back-meta{
+  margin-top:12mm;
+  font-family:"Archivo Narrow",Arial Narrow,sans-serif;
+  font-size:8.6pt;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(242,217,162,.5);line-height:2.1;
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@page{size:A4;margin:0;}
+@media print{
+  html,body{background:#fff;}
+  .deck{gap:0;padding:0;}
+  .page{
+    box-shadow:none;
+    break-after:page;
+    page-break-after:always;
+    margin:0;
+  }
+  .page:last-child{break-after:auto;page-break-after:auto;}
+  .cover,.back{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+/* ============================================================
+   SCREEN — fit the A4 sheet to narrow viewports
+   ============================================================ */
+/* An A4 sheet is 794 CSS px wide and cannot reflow, so narrow viewports get a
+   stepped zoom instead. zoom (unlike transform) reflows, so the deck keeps its
+   true height and the page never scrolls sideways. */
+@media screen{ html,body{overflow-x:hidden;} }
+@media screen and (max-width:860px){ .deck{padding:5mm 0;gap:8mm;zoom:.95;} }
+@media screen and (max-width:780px){ .deck{zoom:.88;} }
+@media screen and (max-width:700px){ .deck{zoom:.80;} }
+@media screen and (max-width:620px){ .deck{zoom:.70;} }
+@media screen and (max-width:540px){ .deck{zoom:.62;} }
+@media screen and (max-width:470px){ .deck{zoom:.52;} }
+@media screen and (max-width:400px){ .deck{zoom:.44;} }
+@media screen and (max-width:350px){ .deck{zoom:.38;} }
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+</style>
+
+<div class="deck">
+
+<!-- ═══════════════ 1 · COVER ═══════════════ -->
+<section class="page cover">
+  <div class="frame"></div>
+  <div class="tick tl"></div><div class="tick tr"></div>
+  <div class="tick bl"></div><div class="tick br"></div>
+
+  <div class="cover-stack">
+    <div class="cover-eyebrow">United International Bible School</div>
+  </div>
+
+  <div class="cover-stack">
+    <img class="cover-crest" src="{{CREST}}" alt="UIBS MUN crest — a gold-and-oxblood shield bearing a globe, an open book and seven stars, wreathed in laurel">
+    <div class="cover-orn" style="margin-top:8mm;"><i></i><b></b><i></i></div>
+    <h1 class="masthead"><span>Model United</span><span>Nations</span></h1>
+    <div class="year">2026</div>
+  </div>
+
+  <div class="cover-stack">
+    <div class="cover-orn" style="margin-bottom:7mm;"><i></i><b></b><i></i></div>
+    <p class="cover-kicker">Delegate Handbook</p>
+    <p class="cover-strap">Ten Committees &nbsp;·&nbsp; Agendas &nbsp;·&nbsp; Executive Board</p>
+    <div class="cover-foot">
+      <div>Conference Dates &mdash; To Be Announced</div>
+      <div style="color:rgba(242,217,162,.35);">First Edition &nbsp;·&nbsp; MMXXVI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 2 · THE CONFERENCE ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">The Conference</span>
+    </div>
+
+    <div class="eyebrow">Article the First</div>
+    <h1 class="title">The Conference</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <p class="lede">Ten committees. Two days. One rule that outranks every other rule of procedure: come prepared, and be willing to be persuaded.</p>
+
+    <p>UIBS MUN 2026 is a simulation of the organs of international governance and of the rooms that sit alongside them &mdash; a crisis cabinet, a national political conference, a sporting regulator, a court, and a press corps that will report on all of it. Delegates are assigned a country, a portfolio or a party, and are asked to advance that position through debate, negotiation and drafting, under formal rules of procedure and before an Executive Board.</p>
+
+    <p>The agendas set for this year were not chosen because they are tidy. They are questions currently unresolved in New York, Geneva and The Hague: what a post-Assad Syria needs from a peacekeeping mandate; whether a weapon may lawfully choose its own target; how a debt repayment schedule ends up closing a hospital; and what legal reform actually secures for women who cannot reach a court. Delegates will not find a settled answer to research. They will find a live argument to enter.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Substance</h3>
+        <p>Boards are briefed to reward evidence, procedure and the willingness to concede a point &mdash; not volume. A well-sourced clause outweighs a well-delivered speech.</p>
+      </div>
+      <div class="pillar">
+        <h3>Access</h3>
+        <p>First-time delegates are welcome in every committee. Study guides, a procedure primer and Board office hours precede the opening session.</p>
+      </div>
+      <div class="pillar">
+        <h3>Record</h3>
+        <p>The International Press Corps documents every committee. What is said on the floor is quoted on the record &mdash; as it would be anywhere else.</p>
+      </div>
+    </div>
+
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <div class="two-col">
+      <div>
+        <h2 class="sub">Contents</h2>
+        <ul class="contents">
+          <li><span class="cn">I</span><span class="ct">The Conference</span><span class="cd"></span><span class="cp">02</span></li>
+          <li><span class="cn">II</span><span class="ct">Secretary&#8209;General</span><span class="cd"></span><span class="cp">03</span></li>
+          <li><span class="cn">III</span><span class="ct">Director&#8209;General</span><span class="cd"></span><span class="cp">04</span></li>
+          <li><span class="cn">IV</span><span class="ct">Committees</span><span class="cd"></span><span class="cp">05</span></li>
+          <li><span class="cn">V</span><span class="ct">Dossiers</span><span class="cd"></span><span class="cp">06</span></li>
+          <li><span class="cn">VI</span><span class="ct">Standards</span><span class="cd"></span><span class="cp">09</span></li>
+        </ul>
+      </div>
+      <div class="factbox">
+        <dl>
+          <dt>Host</dt>
+          <dd>United International Bible School</dd>
+          <dt>Session</dt>
+          <dd>2026 &mdash; Inaugural</dd>
+          <dt>Committees</dt>
+          <dd>Ten, including one crisis and one press</dd>
+          <dt>Procedure</dt>
+          <dd>UNA&#8209;USA Rules of Procedure<br><em>ICJ and CCC sit under specialised rules</em></dd>
+          <dt>Dates</dt>
+          <dd><em>To be announced</em></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="folio"><span class="fn">II</span><i class="fl"></i><span class="fn">02</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 3 · SECRETARY-GENERAL ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">From the Secretariat</span>
+    </div>
+
+    <div class="letter">
+      <div class="letter-head">
+        <div class="seal"><span>SG</span></div>
+        <div class="lh-t">
+          <div class="eyebrow">Article the Second</div>
+          <h1 class="title">A Note from the<br>Secretary&#8209;General</h1>
+        </div>
+      </div>
+
+      <div class="orn tight"><i></i><b></b><i></i></div>
+
+      <div class="letter-body">
+        <p class="salute">Dear Delegates,</p>
+        <p>On behalf of the Secretariat, it is my privilege to welcome you to UIBS MUN 2026. A conference of this kind is easy to describe and difficult to explain. Over two days you will be handed a placard, a country and a set of positions that may not be your own, and asked to defend them with more care than you have ever spent on an opinion you actually hold. That exercise is not theatre. It is the closest a classroom can come to the discipline diplomacy demands: the obligation to understand an argument well enough to answer it.</p>
+        <p>Consider what this year's committees have been asked to take up. The Security Council will attempt to construct a stabilisation and peacekeeping framework for a Syria still assembling itself after Assad. DISEC will confront weapons that select their own targets, and the question of whether a machine may ever be permitted to decide that a person should die. The Human Rights Council will trace the line &mdash; rarely drawn, and never comfortably &mdash; between a sovereign debt schedule and a hospital that closes. UNCW will take up the safety and legal standing of women across the Middle East, where legal reform, gender&#8209;based violence and access to justice are not three files but one. These are the problems as they currently sit, unresolved, on desks in New York and Geneva.</p>
+        <p>We have made room, too, for committees that work differently: a crisis cabinet that will not tell you what is coming; an All India Political Parties Meet where your opponent sits three seats away and shares your citizenship; a motorsport council weighing sustainability against competitive parity; and a Press Corps whose entire function is to hold the rest of you to what you actually said. The International Court of Justice will remind you that an argument must survive procedure, not merely applause.</p>
+        <p>I would ask one thing of you. Come prepared &mdash; read past the first page of the study guide, know your country's real voting record, and arrive with a position you can defend under pressure. But hold that preparation loosely enough to be moved. The delegates I have most admired were never the ones who spoke most often. They were the ones who accepted an unsolicited yield, listened to it, and changed a clause because of it. A resolution built that way is worth more than one gavelled through.</p>
+        <p>Your Executive Boards are here to test you, not to trip you. Ask them questions; ask the Secretariat questions. There is no penalty in this house for not yet knowing something. The only failure available to you here is to stay quiet about it.</p>
+        <p>Two days from now you will leave these rooms with a document, a decision, or an unresolved deadlock. All three are legitimate outcomes. What I hope you carry out is smaller and more durable: the memory of having been persuaded by someone you walked in disagreeing with. The floor is yours &mdash; use it well.</p>
+      </div>
+
+      <div class="signoff">
+        <div>
+          <div class="sig-name">Sarah S Daniel</div>
+          <div class="sig-role">Secretary&#8209;General &nbsp;·&nbsp; UIBS MUN 2026</div>
+        </div>
+        <img class="sig-mark" src="{{MARK}}" alt="">
+      </div>
+    </div>
+
+    <div class="folio"><span class="fn">III</span><i class="fl"></i><span class="fn">03</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 4 · DIRECTOR-GENERAL ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">From the Secretariat</span>
+    </div>
+
+    <div class="letter">
+      <div class="letter-head">
+        <div class="seal"><span>DG</span></div>
+        <div class="lh-t">
+          <div class="eyebrow">Article the Third</div>
+          <h1 class="title">A Note from the<br>Director&#8209;General</h1>
+        </div>
+      </div>
+
+      <div class="orn tight"><i></i><b></b><i></i></div>
+
+      <div class="letter-body">
+        <p class="salute">Dear Delegates,</p>
+        <p>If the Secretary&#8209;General's letter is about what happens inside the committee rooms, allow me a few words about everything around them.</p>
+        <p>A conference is a logistical object before it is an intellectual one. Somewhere behind the placards there is a rooming list, a printing queue, a runner sprinting a chit down a corridor, and a group of students who have spent months arguing about margins and seating plans so that you never have to think about either. That work is invisible when it is done properly, and I would like it to stay invisible &mdash; but I would also like you to know that it was done, and done by people your own age.</p>
+        <p>What we have tried to build this year is a conference that takes you seriously. Ten committees and no filler agendas. Executive Boards briefed to reward substance over volume. A schedule with enough air in it that you can actually think between sessions, and a Press Corps that will keep an honest record of what happens in them. If any part of that fails you over these two days, it is my responsibility, and I would far rather hear about it at the time than read about it afterwards.</p>
+        <p>A word on how to get the most out of this. Talk to people outside your own committee. The unmoderated caucus is where blocs are built, but the lunch queue is where friendships are, and Model UN is one of very few things a school will offer you that hands over both. Take the research seriously and the placard lightly. Read one source your bloc has not read. And if this is your first conference: everyone in that room was once exactly as lost as you feel, including the person chairing it.</p>
+        <p>One practical note. Registration opens well before the first session, and the schedule is tight by design. Committee time is the scarcest resource we have, and every minute recovered at the door is a minute returned to the floor. Bring your printed research, arrive early, and find your committee room before the opening ceremony rather than after it. The Secretariat desk will be staffed throughout both days for anything the handbook does not answer.</p>
+        <p>To the Executive Boards, the Secretariat, the Press Corps and the volunteers who have carried this since the first planning meeting &mdash; thank you. To our faculty, and to UIBS, thank you for trusting a group of students with something this size, and for saying yes far more often than you had to.</p>
+        <p>Delegates, you are very welcome here. Make the rooms loud.</p>
+      </div>
+
+      <div class="signoff">
+        <div>
+          <div class="sig-name">Solomon Shalom Lijo</div>
+          <div class="sig-role">Director&#8209;General &nbsp;·&nbsp; UIBS MUN 2026</div>
+        </div>
+        <img class="sig-mark" src="{{MARK}}" alt="">
+      </div>
+    </div>
+
+    <div class="folio"><span class="fn">IV</span><i class="fl"></i><span class="fn">04</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 5 · COMMITTEES AT A GLANCE ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">The Slate</span>
+    </div>
+
+    <div class="eyebrow">Article the Fourth</div>
+    <h1 class="title">The Committees</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <p class="lede">Ten committees, spanning the General Assembly, the Council, the Court, the crisis room and the press desk.</p>
+
+    <table class="slate">
+      <thead>
+        <tr><th>Abbr.</th><th>Committee</th><th>Category</th><th style="text-align:right;">Page</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="ab">UNSC</td><td class="nm">United Nations Security Council</td><td class="ty">Principal Organ</td><td class="pg">06</td></tr>
+        <tr><td class="ab">DISEC</td><td class="nm">Disarmament &amp; International Security Committee</td><td class="ty">General Assembly I</td><td class="pg">06</td></tr>
+        <tr><td class="ab">UNHRC</td><td class="nm">United Nations Human Rights Council</td><td class="ty">Council</td><td class="pg">06</td></tr>
+        <tr><td class="ab">UNCW</td><td class="nm">United Nations Commission on Women</td><td class="ty">Commission</td><td class="pg">07</td></tr>
+        <tr><td class="ab">ICJ</td><td class="nm">International Court of Justice</td><td class="ty">Judicial</td><td class="pg">07</td></tr>
+        <tr><td class="ab">CCC</td><td class="nm">Continuous Crisis Committee</td><td class="ty">Crisis</td><td class="pg">07</td></tr>
+        <tr><td class="ab">AIPPM</td><td class="nm">All India Political Parties Meet</td><td class="ty">National Political</td><td class="pg">08</td></tr>
+        <tr><td class="ab">FIA</td><td class="nm">F&eacute;d&eacute;ration Internationale de l'Automobile</td><td class="ty">Specialised Agency</td><td class="pg">08</td></tr>
+        <tr><td class="ab">IPL</td><td class="nm">Indian Premier League &mdash; Governing Council</td><td class="ty">Specialised Agency</td><td class="pg">08</td></tr>
+        <tr><td class="ab">IPC</td><td class="nm">International Press Corps</td><td class="ty">Press</td><td class="pg">08</td></tr>
+      </tbody>
+    </table>
+
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <div class="two-col">
+      <div>
+        <h2 class="sub">Reading a Dossier</h2>
+        <p style="font-size:10.4pt;line-height:1.5;">Each entry that follows carries the committee's full title and category, the agenda as adopted by the Secretariat, and the Executive Board seated to run it. Agendas marked <em>to be announced</em> will be released with the study guides ahead of the conference.</p>
+      </div>
+      <div>
+        <h2 class="sub">Choosing a Committee</h2>
+        <p style="font-size:10.4pt;line-height:1.5;">DISEC and UNHRC seat the largest floors and suit a first conference. UNSC, ICJ and CCC move faster and reward delegates comfortable with procedure. IPC requires no country allocation &mdash; only a notebook and a deadline.</p>
+      </div>
+    </div>
+
+    <div class="folio"><span class="fn">V</span><i class="fl"></i><span class="fn">05</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 6 · DOSSIERS I ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">Dossiers &mdash; I of III</span>
+    </div>
+
+    <div class="eyebrow">Article the Fifth</div>
+    <h1 class="title">Agendas &amp; Executive Board</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <div class="dossiers">
+
+      <article class="dossier">
+        <div class="shield"><span>UNSC</span></div>
+        <div class="dbody">
+          <h3>United Nations Security Council</h3>
+          <div class="dtype">Principal Organ &nbsp;·&nbsp; Fifteen Members</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda">Deliberating upon the establishment of stabilisation frameworks and peacekeeping support in post&#8209;Assad Syria.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Adwitiyo Das</b><i>Co&#8209;Chair</i></li>
+            <li><b>Nishanth</b><i>Co&#8209;Chair</i></li>
+            <li><b>Sheik Adnaan</b><i>Vice&#8209;Chair</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>DISEC</span></div>
+        <div class="dbody">
+          <h3>Disarmament &amp; International Security Committee</h3>
+          <div class="dtype">General Assembly &mdash; First Committee</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda">Regulation of Lethal Autonomous Weapons Systems (LAWS).</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>David Anup Raj</b><i>Co&#8209;Chair</i></li>
+            <li><b>Sarah S Daniel</b><i>Co&#8209;Chair</i></li>
+            <li><b>Aaron Judah</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>UNHRC</span></div>
+        <div class="dbody">
+          <h3>United Nations Human Rights Council</h3>
+          <div class="dtype">Council &nbsp;·&nbsp; Forty&#8209;Seven Members</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda">Addressing the human rights consequences of sovereign debt crises and international financial assistance.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Rudraksh Mandal</b><i>Head Chair</i></li>
+            <li><b>Aaryan Patil</b><i>Vice&#8209;Chair</i></li>
+            <li><b>Sarang Dawliankim S</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="folio"><span class="fn">V</span><i class="fl"></i><span class="fn">06</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 7 · DOSSIERS II ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">Dossiers &mdash; II of III</span>
+    </div>
+
+    <div class="eyebrow">Article the Fifth &nbsp;·&nbsp; continued</div>
+    <h1 class="title">Agendas &amp; Executive Board</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <div class="dossiers">
+
+      <article class="dossier">
+        <div class="shield"><span>UNCW</span></div>
+        <div class="dbody">
+          <h3>United Nations Commission on Women</h3>
+          <div class="dtype">Functional Commission</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda">Deliberating upon the protection of women's rights and personal safety in the Middle East, with special emphasis on legal reform, gender&#8209;based violence and access to justice.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Nanditha Nanda</b><i>Head Chair</i></li>
+            <li><b>Solomon Shalom Lijo</b><i>Vice&#8209;Chair</i></li>
+            <li><b>Angeline Amlida</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>ICJ</span></div>
+        <div class="dbody">
+          <h3>International Court of Justice</h3>
+          <div class="dtype">Principal Judicial Organ &nbsp;·&nbsp; Specialised Rules</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda tba">Case to be announced with the study guides.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Alby Matthew</b><i>Co&#8209;Chair</i></li>
+            <li><b>Sanchya</b><i>Co&#8209;Chair</i></li>
+            <li><b>Stephanie</b><i>Vice&#8209;Chair</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>CCC</span></div>
+        <div class="dbody">
+          <h3>Continuous Crisis Committee</h3>
+          <div class="dtype">Crisis &nbsp;·&nbsp; Portfolio Allocation</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda tba">Undisclosed by design. The opening crisis is released in committee.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Aditya Nagendra</b><i>Co&#8209;Chair</i></li>
+            <li><b>To be announced</b><i>Co&#8209;Chair</i></li>
+            <li><b>Brijesh</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="folio"><span class="fn">V</span><i class="fl"></i><span class="fn">07</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 8 · DOSSIERS III ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">Dossiers &mdash; III of III</span>
+    </div>
+
+    <div class="eyebrow">Article the Fifth &nbsp;·&nbsp; concluded</div>
+    <h1 class="title">Agendas &amp; Executive Board</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <div class="dossiers">
+
+      <article class="dossier">
+        <div class="shield"><span>AIPPM</span></div>
+        <div class="dbody">
+          <h3>All India Political Parties Meet</h3>
+          <div class="dtype">National Political &nbsp;·&nbsp; Portfolio Allocation</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda tba">To be announced with the study guides.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Nitesh</b><i>Head Chair</i></li>
+            <li><b>Yukthi</b><i>Co&#8209;Chair</i></li>
+            <li><b>Purushotham Sar</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>FIA</span></div>
+        <div class="dbody">
+          <h3>F&eacute;d&eacute;ration Internationale de l'Automobile</h3>
+          <div class="dtype">World Motor Sport Council</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda">Assessment of the 2027 power unit regulations, with the goal of equilibrating sustainability, efficiency and competitive parity.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Archit</b><i>Head Chair</i></li>
+            <li><b>Nathan Gabriel</b><i>Vice&#8209;Chair</i></li>
+            <li><b>Stephen Maria Joshua</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>IPL</span></div>
+        <div class="dbody">
+          <h3>Indian Premier League &mdash; Governing Council</h3>
+          <div class="dtype">Specialised Agency &nbsp;·&nbsp; Portfolio Allocation</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda tba">To be announced with the study guides.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board">
+            <li><b>Aaditya R Ramapuram</b><i>Head Chair</i></li>
+            <li><b>Jeffrey Nathaniel</b><i>Vice&#8209;Chair</i></li>
+            <li><b>Thusar</b><i>Moderator</i></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="dossier">
+        <div class="shield"><span>IPC</span></div>
+        <div class="dbody">
+          <h3>International Press Corps</h3>
+          <div class="dtype">Press &nbsp;·&nbsp; Reporters, Photographers &amp; Caricaturists</div>
+          <div class="dlabel">Agenda</div>
+          <p class="agenda tba">Journalism and diplomacy &mdash; full agenda to be confirmed.</p>
+          <div class="dlabel">Executive Board</div>
+          <ul class="board duo">
+            <li><b>Mithun Chandrashekar</b><i>Head of Press</i></li>
+            <li><b>Mohammed Arham</b><i>Deputy Head</i></li>
+          </ul>
+          <div class="venue">Venue &mdash; Psychology Laboratory</div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="folio"><span class="fn">V</span><i class="fl"></i><span class="fn">08</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 9 · STANDARDS ═══════════════ -->
+<section class="page paper">
+  <div class="frame"></div>
+  <div class="sheet">
+    <div class="runhead">
+      <img src="{{MARK}}" alt="">
+      <span class="rh-l">UIBS MUN 2026</span>
+      <span class="rh-r">Delegate Standards</span>
+    </div>
+
+    <div class="eyebrow">Article the Sixth</div>
+    <h1 class="title">Standards of the House</h1>
+    <div class="orn"><i></i><b></b><i></i></div>
+
+    <div class="standards">
+      <div class="std">
+        <h3>Procedure</h3>
+        <p>Debate runs on the UNA&#8209;USA Rules of Procedure. The ICJ sits under its own rules of court; the CCC runs on continuous crisis procedure. Both are explained in committee before substantive debate opens.</p>
+        <ul>
+          <li><b>General Speakers' List</b> opens each session and remains open throughout.</li>
+          <li><b>Moderated caucus</b> requires a topic, a total time and a speaking time.</li>
+          <li><b>Points</b> of personal privilege, order, inquiry and information are recognised at the Chair's discretion.</li>
+          <li><b>Working papers</b> require the Board's approval before circulation.</li>
+        </ul>
+      </div>
+
+      <div class="std">
+        <h3>Position Papers</h3>
+        <p>One paper per delegate, per agenda, submitted to the Board before the deadline circulated with your allocation.</p>
+        <ul>
+          <li>One page, single&#8209;sided, twelve point, with your country and committee in the header.</li>
+          <li>State the national position, the relevant precedent, and the solution you will move.</li>
+          <li>Cite sources. Uncited claims will be challenged from the floor.</li>
+          <li>Papers must be your own work. Plagiarised or machine&#8209;generated submissions forfeit award eligibility.</li>
+        </ul>
+      </div>
+
+      <div class="std">
+        <h3>Conduct</h3>
+        <ul>
+          <li>Address the committee in the third person. Sustain diplomatic courtesy even in disagreement.</li>
+          <li>Personal attacks, and any conduct that targets a delegate rather than a position, end participation in the session.</li>
+          <li>Devices are permitted for research and drafting only, and only while the committee is in caucus.</li>
+          <li>Delegates remain in committee for the full session. Leave is sought through the Board.</li>
+        </ul>
+      </div>
+
+      <div class="std">
+        <h3>Dress &amp; Bearing</h3>
+        <p>Western or Indian formals for both days of the conference. Identification badges are worn and visible at all times within the venue.</p>
+        <ul>
+          <li>Bring printed research; committee rooms have no printing facility.</li>
+          <li>Bring stationery, a notepad for chits, and a refillable water bottle.</li>
+          <li>Placards are issued at registration and returned at the closing ceremony.</li>
+        </ul>
+      </div>
+
+      <div class="awards">
+        <h3 style="font-family:Cinzel,Georgia,serif;font-weight:600;font-size:10.4pt;letter-spacing:.1em;text-transform:uppercase;color:var(--oxblood-700);margin:0 0 1mm;">Awards</h3>
+        <p style="font-size:10pt;line-height:1.5;color:var(--ink-soft);margin:0;">Conferred in every committee on the recommendation of the Executive Board, weighing research, diplomacy, drafting and consistency of position across the full conference &mdash; never a single speech.</p>
+        <div class="row">
+          <div class="aw"><div class="an">Best Delegate</div><div class="ad">Per committee</div></div>
+          <div class="aw"><div class="an">High Commendation</div><div class="ad">Per committee</div></div>
+          <div class="aw"><div class="an">Special Mention</div><div class="ad">Per committee</div></div>
+          <div class="aw"><div class="an">Verbal Mention</div><div class="ad">Board's discretion</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="folio"><span class="fn">VI</span><i class="fl"></i><span class="fn">09</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════ 10 · BACK COVER ═══════════════ -->
+<section class="page back">
+  <div class="frame"></div>
+  <div class="tick tl"></div><div class="tick tr"></div>
+  <div class="tick bl"></div><div class="tick br"></div>
+
+  <div class="back-core">
+    <img class="back-crest" src="{{CREST}}" alt="">
+    <div class="cover-orn" style="margin-top:9mm;"><i></i><b></b><i></i></div>
+    <p class="back-word">The floor is yours</p>
+    <p class="back-lat">Understand the argument well enough to answer it.</p>
+
+    <div class="back-meta">
+      United International Bible School<br>
+      Model United Nations &nbsp;·&nbsp; 2026<br>
+      <span style="color:rgba(242,217,162,.32);">Secretariat enquiries &mdash; to be announced</span>
+    </div>
+  </div>
+
+  <div class="back-colophon">Issued by the Secretariat &nbsp;·&nbsp; MMXXVI</div>
+</section>
+
+</div>
